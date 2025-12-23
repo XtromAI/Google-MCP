@@ -82,7 +82,7 @@ As a developer, I want to ask the AI to update details of an existing task (like
 - Q: How should date parsing for task due dates be handled?
   - A: **LLM-side conversion**. The tool schema will strictly require ISO 8601 strings. The LLM is responsible for converting natural language (e.g., "next Friday") into the correct format before calling the tool.
 - Q: Should completed tasks be included in the default task list view?
-  - A: **Filter completed by default**. The `tasks://{listId}/tasks` resource will return only active tasks to save context window space. An optional query parameter (or separate resource variant) can be used to retrieve completed tasks if explicitly requested.
+  - A: **Filter completed by default**. The `tasks://{listId}/tasks` resource will return only active tasks to save context window space. The query parameter `?show_completed=true` will be used to retrieve completed tasks if explicitly requested.
 - Q: How should configuration and secrets (like Client ID/Secret) be managed?
   - A: **Use `dotenv`**. The application will load configuration from a `.env` file. This file will be git-ignored to prevent accidental commitment of secrets.
 - Q: How should API rate limits and transient errors be handled?
@@ -103,7 +103,7 @@ As a developer, I want to ask the AI to update details of an existing task (like
 - **FR-009**: System MUST operate in a headless mode after initial setup.
 - **FR-010**: System MUST log operational events and errors to a local rotating log file (e.g., `logs/server.log`) to ensure stdio remains clean for MCP.
 - **FR-011**: System MUST enforce ISO 8601 format for all date inputs in tool schemas, relying on the LLM for natural language conversion.
-- **FR-012**: System MUST filter out completed tasks by default in list views, providing an option to include them if requested.
+- FR-012: System MUST filter out completed tasks by default in list views, providing the `?show_completed=true` query parameter to include them if requested.
 - **FR-013**: System MUST use `dotenv` to load configuration and secrets from a `.env` file.
 - **FR-014**: System MUST implement exponential backoff retry logic for handling Google API rate limits (HTTP 429) and transient server errors (HTTP 5xx).
 
