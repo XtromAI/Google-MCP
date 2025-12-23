@@ -7,6 +7,7 @@ import { TaskService } from './services/tasks.js';
 import { TASK_LISTS_RESOURCE_URI, handleTaskListsResource } from './mcp/resources/task-lists.js';
 import { TASKS_RESOURCE_TEMPLATE, handleTasksResource } from './mcp/resources/tasks.js';
 import { LIST_TASK_LISTS_TOOL, handleListTaskLists } from './mcp/tools/list-lists.js';
+import { LIST_TASKS_TOOL, handleListTasks } from './mcp/tools/list-tasks.js';
 import { CREATE_TASK_TOOL, handleCreateTask } from './mcp/tools/create-task.js';
 import { COMPLETE_TASK_TOOL, handleCompleteTask } from './mcp/tools/complete-task.js';
 import { UPDATE_TASK_TOOL, handleUpdateTask } from './mcp/tools/update-task.js';
@@ -61,6 +62,7 @@ async function main() {
       return {
         tools: [
           LIST_TASK_LISTS_TOOL,
+          LIST_TASKS_TOOL,
           CREATE_TASK_TOOL,
           COMPLETE_TASK_TOOL,
           UPDATE_TASK_TOOL,
@@ -73,6 +75,12 @@ async function main() {
       
       if (name === LIST_TASK_LISTS_TOOL.name) {
         const result = await handleListTaskLists(taskService);
+        return {
+          content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+        };
+      }
+      if (name === LIST_TASKS_TOOL.name) {
+        const result = await handleListTasks(args, taskService);
         return {
           content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
         };

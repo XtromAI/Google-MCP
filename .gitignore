@@ -4,7 +4,6 @@ build/
 *.log
 logs/
 .env
-.env*
 .token.json
 client_secret.json
 coverage/
