@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+*.log
+logs/
+.env
+.token.json
+client_secret.json
+coverage/
+.DS_Store
+Thumbs.db
